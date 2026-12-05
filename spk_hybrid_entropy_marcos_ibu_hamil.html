@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPK Hybrid Entropy &amp; MARCOS — Pemeringkatan Prioritas Pemantauan Risiko Kesehatan Ibu Hamil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    .formula-box {
+      font-family: 'Courier New', Courier, monospace;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased">
+
+  <!-- Mobile Header -->
+  <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-30">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shadow-sm">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-sm text-slate-900 leading-tight">SPK Maternal Risk</h1>
+        <p class="text-[11px] text-slate-500">Hybrid Entropy &bull; MARCOS</p>
+      </div>
+    </div>
+    <button type="button" onclick="toggleMobileSidebar(true)" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Buka menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+  </header>
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-white border-r border-slate-200 transform -translate-x-full lg:translate-x-0 lg:static lg:inset-auto transition-transform duration-200 ease-in-out flex flex-col justify-between">
+    <div>
+      <!-- Brand -->
+      <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-teal-700 text-white flex items-center justify-center shadow-md">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+          </div>
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-teal-600 block">SPK Hybrid Entropy–MARCOS</span>
+            <h1 class="font-bold text-sm text-slate-900 leading-snug">Risiko Ibu Hamil</h1>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-600" aria-label="Tutup menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Menu 4 Halaman Utama (Tabel 5 Proposal) -->
+      <nav class="p-3 space-y-1" id="navMenu">
+        <div class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Menu Utama SPK</div>
+        <button type="button" data-page="dashboard" onclick="switchPage('dashboard')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-teal-50 text-teal-700 transition-colors">
+          <span class="w-5 text-center font-bold">1</span>
+          <span>Dashboard</span>
+        </button>
+        <button type="button" data-page="alternatif" onclick="switchPage('alternatif')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="w-5 text-center font-bold">2</span>
+          <span>Data Alternatif</span>
+        </button>
+        <button type="button" data-page="entropy" onclick="switchPage('entropy')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="w-5 text-center font-bold">3</span>
+          <span>Bobot Entropy</span>
+        </button>
+        <button type="button" data-page="marcos" onclick="switchPage('marcos')" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors">
+          <span class="w-5 text-center font-bold">4</span>
+          <span>Hasil MARCOS</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Storage Status & Quick Upload -->
+    <div class="p-4 m-3 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-semibold text-slate-700">Penyimpanan Browser</span>
+        <span id="sidebarBadgeCount" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-100 text-teal-800">0 Baris</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-[11px] text-emerald-700 font-medium">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
+        <span id="storageSyncIndicator">Tersimpan Otomatis</span>
+      </div>
+      <p id="sidebarDatasetLabel" class="text-[11px] text-slate-500 leading-relaxed">Dataset Simulasi UCI aktif.</p>
+      <label class="w-full cursor-pointer inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition-all">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+        <span>Impor CSV Dataset</span>
+        <input type="file" id="csvFileInputSidebar" accept=".csv" onchange="handleCSVUpload(event)" class="hidden" />
+      </label>
+    </div>
+  </aside>
+
+  <!-- Mobile Overlay -->
+  <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 min-w-0 flex flex-col">
+    <!-- Top Bar -->
+    <div class="bg-white border-b border-slate-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h2 id="pageTitle" class="text-lg sm:text-xl font-bold text-slate-900">Dashboard Sistem Pendukung Keputusan</h2>
+        <p id="pageSubtitle" class="text-xs sm:text-sm text-slate-500">Implementasi Metode Hybrid Entropy dan MARCOS</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="openAddModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition-all">
+          <span>+ Input Pasien Baru</span>
+        </button>
+        <button type="button" onclick="exportDatasetCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-all">
+          <span>Backup Dataset (.CSV)</span>
+        </button>
+        <button type="button" onclick="exportResultsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-all">
+          <span>Ekspor Hasil SPK (.CSV)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Notification Banner -->
+    <div id="toastBanner" class="hidden mx-6 mt-4 p-3.5 rounded-xl border flex items-center justify-between text-xs font-medium shadow-sm">
+      <span id="toastMessage">Notifikasi</span>
+      <button type="button" onclick="hideToast()" class="ml-4 font-bold opacity-70 hover:opacity-100">✕</button>
+    </div>
+
+    <!-- Pages Container -->
+    <div class="p-4 sm:p-6 space-y-6 flex-1">
+
+      <!-- ==================== PAGE 1: DASHBOARD ==================== -->
+      <section id="page-dashboard" class="page-section space-y-6">
+        <!-- Hero Banner -->
+        <div class="rounded-2xl bg-gradient-to-r from-teal-700 via-teal-600 to-emerald-600 p-6 sm:p-8 text-white shadow-lg">
+          <div class="max-w-3xl space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-white text-xs font-medium">
+              Implementasi Metode Hybrid Entropy &amp; MARCOS
+            </span>
+            <h3 class="text-xl sm:text-2xl font-bold leading-snug">
+              Pemeringkatan Prioritas Pemantauan Risiko Kesehatan Ibu Hamil
+            </h3>
+            <p class="text-xs sm:text-sm text-teal-50 leading-relaxed">
+              Mengintegrasikan pembobotan kriteria objektif <strong>Shannon Entropy</strong> secara langsung ke dalam algoritma pemeringkatan kompromi <strong>MARCOS</strong> pada 6 indikator klinis dataset UCI <em>Maternal Health Risk</em>.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white text-teal-800 hover:bg-teal-50 text-xs font-bold shadow-sm transition-all">
+                <span>Unggah Dataset UCI (.CSV)</span>
+                <input type="file" id="csvFileInputMain" accept=".csv" onchange="handleCSVUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="openResetConfirmModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-teal-900/50 hover:bg-teal-900/70 text-white border border-white/20 text-xs font-semibold transition-all">
+                <span>Muat Ulang Data Simulasi (122 Baris)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Total Alternatif (Baris)</p>
+            <h4 id="statTotalAlt" class="text-2xl font-bold text-slate-900 mt-1">0</h4>
+            <p id="statDupInfo" class="text-[11px] text-slate-400 mt-1">Termasuk observasi duplikat</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Kriteria &amp; Arah Preferensi</p>
+            <h4 class="text-2xl font-bold text-slate-900 mt-1">6 Benefit</h4>
+            <p class="text-[11px] text-slate-400 mt-1">C1–C6 (BodyTemp dikonversi °C)</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Pendekatan SPK</p>
+            <h4 class="text-2xl font-bold text-teal-600 mt-1">Hybrid</h4>
+            <p class="text-[11px] text-slate-400 mt-1">Pembobotan Entropy + Ranking MARCOS</p>
+          </div>
+
+          <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <p class="text-xs font-medium text-slate-500">Prioritas Tertinggi (#1)</p>
+            <h4 id="statTopAlt" class="text-2xl font-bold text-emerald-600 mt-1">-</h4>
+            <p id="statTopScore" class="text-[11px] text-slate-400 mt-1">Skor utilitas f(K_i): -</p>
+          </div>
+        </div>
+
+        <!-- Alur Penelitian (Gambar 1 Proposal v8) -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Alur Tahapan Penelitian &amp; Komputasi SPK (Gambar 1)</h4>
+            <p class="text-xs text-slate-500">Pipeline pemrosesan data Hybrid Entropy–MARCOS yang berjalan otomatis setiap ada perubahan dataset</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[10px] font-bold uppercase text-teal-600">Tahap 1</span>
+              <h5 class="text-xs font-bold text-slate-800 mt-0.5">Pengumpulan Data</h5>
+              <p class="text-[11px] text-slate-500 mt-1">Dataset UCI Maternal Health Risk (6 fitur numerik + RiskLevel).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[10px] font-bold uppercase text-teal-600">Tahap 2</span>
+              <h5 class="text-xs font-bold text-slate-800 mt-0.5">Preprocessing Data</h5>
+              <p class="text-[11px] text-slate-500 mt-1">Cek null, pertahankan duplikat, pisahkan RiskLevel, &amp; °F ke °C.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[10px] font-bold uppercase text-teal-600">Tahap 3</span>
+              <h5 class="text-xs font-bold text-slate-800 mt-0.5">Alternatif &amp; Kriteria</h5>
+              <p class="text-[11px] text-slate-500 mt-1">Kode A1..Am dan C1..C6 sebagai kriteria Benefit operasional.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[10px] font-bold uppercase text-teal-600">Tahap 4</span>
+              <h5 class="text-xs font-bold text-slate-800 mt-0.5">Hybrid Entropy–MARCOS</h5>
+              <p class="text-[11px] text-slate-500 mt-1">Bobot objektif Entropy (w_j) untuk fungsi utilitas MARCOS f(K_i).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[10px] font-bold uppercase text-teal-600">Tahap 5</span>
+              <h5 class="text-xs font-bold text-slate-800 mt-0.5">Implementasi Sistem</h5>
+              <p class="text-[11px] text-slate-500 mt-1">Aplikasi web sisi klien (localStorage) &amp; ekspor hasil SPK (.CSV).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-teal-50 border border-teal-200">
+              <span class="text-[10px] font-bold uppercase text-teal-700">Tahap 6</span>
+              <h5 class="text-xs font-bold text-teal-900 mt-0.5">Uji Fungsional Sistem</h5>
+              <p class="text-[11px] text-teal-700 mt-1">Evaluasi kelayakan fungsi dan usability sistem oleh responden.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Bobot & Top 5 MARCOS -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">Ringkasan Bobot Kriteria (Metode Entropy)</h4>
+                <p class="text-xs text-slate-500">Proporsi variasi informasi masing-masing indikator klinis</p>
+              </div>
+              <button type="button" onclick="switchPage('entropy')" class="text-xs font-semibold text-teal-600 hover:underline">Detail Entropy &rarr;</button>
+            </div>
+            <div id="dashboardWeightBars" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-sm font-bold text-slate-900">5 Prioritas Pemantauan Teratas (MARCOS)</h4>
+                <p class="text-xs text-slate-500">Urutan tertinggi berdasarkan skor fungsi utilitas akhir f(K_i)</p>
+              </div>
+              <button type="button" onclick="switchPage('marcos')" class="text-xs font-semibold text-teal-600 hover:underline">Lihat Semua &rarr;</button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-slate-100 text-[11px] font-semibold uppercase text-slate-400">
+                    <th class="py-2.5 px-3">Rank</th>
+                    <th class="py-2.5 px-3">Kode</th>
+                    <th class="py-2.5 px-3">Usia / TD</th>
+                    <th class="py-2.5 px-3">BS</th>
+                    <th class="py-2.5 px-3">Skor f(K_i)</th>
+                    <th class="py-2.5 px-3">RiskLevel</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboardTop5Body" class="divide-y divide-slate-100 text-xs"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 text-xs text-amber-900 leading-relaxed">
+          <strong>Catatan &amp; Batasan Sistem:</strong> Aplikasi SPK ini hanya menyajikan hasil perhitungan matematis pemeringkatan prioritas pemantauan berdasarkan metode <em>Hybrid Entropy dan MARCOS</em> serta asumsi kriteria <em>Benefit</em> operasional dalam penelitian, <strong>bukan sebagai pengganti diagnosis maupun rekomendasi tindakan medis klinis</strong>. Atribut <em>RiskLevel</em> hanya ditampilkan sebagai informasi deskriptif dan tidak dihitung dalam matriks keputusan.
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 2: DATA ALTERNATIF ==================== -->
+      <section id="page-alternatif" class="page-section hidden space-y-6">
+        <!-- Form Tambah Pasien Baru Inline -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Input &amp; Penyimpanan Permanen</span>
+              <h4 class="text-sm font-bold text-slate-900 mt-0.5">Tambah Data Alternatif Pasien Baru</h4>
+              <p class="text-xs text-slate-500">Data otomatis tersimpan di peramban (localStorage) dan langsung memperbarui bobot Entropy serta peringkat MARCOS.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition-all">
+                <span>Impor CSV</span>
+                <input type="file" id="csvFileInputPage" accept=".csv" onchange="handleCSVUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="exportDatasetCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition-all">
+                <span>Export CSV Dataset</span>
+              </button>
+              <button type="button" onclick="openResetConfirmModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold transition-all">
+                <span>Reset Data</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="inlineAddForm" onsubmit="handleInlineAddPatient(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C1: Age (Thn)</label>
+              <input type="number" id="inlineAge" required min="10" max="80" step="1" placeholder="30" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C2: SystolicBP</label>
+              <input type="number" id="inlineSys" required min="50" max="260" step="1" placeholder="130" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C3: DiastolicBP</label>
+              <input type="number" id="inlineDia" required min="30" max="180" step="1" placeholder="85" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C4: BS (mmol/L)</label>
+              <input type="number" id="inlineBS" required min="1" max="50" step="0.01" placeholder="11.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C5: BodyTemp</label>
+              <div class="flex rounded-xl border border-slate-200 overflow-hidden focus-within:border-teal-500">
+                <input type="number" id="inlineTemp" required min="30" max="115" step="0.1" placeholder="98.6" class="w-full px-2.5 py-2 focus:outline-none min-w-0" />
+                <select id="inlineTempUnit" class="bg-slate-50 border-l border-slate-200 px-2 py-2 font-semibold text-slate-700 focus:outline-none">
+                  <option value="F">°F</option>
+                  <option value="C">°C</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">C6: HeartRate</label>
+              <input type="number" id="inlineHR" required min="40" max="200" step="1" placeholder="78" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">RiskLevel (Opsional)</label>
+              <div class="flex gap-1.5">
+                <select id="inlineRisk" class="w-full px-2.5 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-teal-500">
+                  <option value="unknown">- Tanpa Label -</option>
+                  <option value="high risk">High Risk</option>
+                  <option value="mid risk">Mid Risk</option>
+                  <option value="low risk">Low Risk</option>
+                </select>
+                <button type="submit" class="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold shadow-sm shrink-0 transition-all">
+                  Simpan
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Ringkasan Preprocessing Tabel 3 Proposal v8 -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Hasil Pemeriksaan &amp; Preprocessing Dataset (Tabel 3)</h4>
+            <p class="text-xs text-slate-500">Konversi otomatis suhu tubuh Persamaan (1): <code class="bg-slate-100 px-1.5 py-0.5 rounded text-slate-800">TC = (TF &minus; 32) &times; 5/9</code>. Atribut <em>RiskLevel</em> dipisahkan dari matriks keputusan.</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-slate-500 block">Jumlah Data Keseluruhan</span>
+              <span id="prepTotalRows" class="text-base font-bold text-slate-900">0</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-slate-500 block">Nilai Kosong (Null)</span>
+              <span id="prepNullCount" class="text-base font-bold text-slate-900">0</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-slate-500 block">Duplikat (Dipertahankan)</span>
+              <span id="prepDupRows" class="text-base font-bold text-slate-900">0</span>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-slate-500 block">Atribut Kriteria</span>
+              <span class="text-base font-bold text-teal-700">6 Fitur (C1–C6)</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200/70">
+              <span class="text-emerald-700 block">Konversi Satuan Suhu</span>
+              <span class="text-base font-bold text-emerald-800">°F &rarr; °C</span>
+            </div>
+          </div>
+          <div id="riskDistributionInfo" class="text-xs text-slate-600 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/60">
+            Distribusi kategori deskriptif (RiskLevel): -
+          </div>
+        </div>
+
+        <!-- Tabel Data Alternatif -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Daftar Data Alternatif (A1 – A<span id="altCountLabel">0</span>)</h4>
+              <p class="text-xs text-slate-500">Klik tombol Edit atau Hapus pada setiap baris untuk memperbarui dataset secara langsung.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filterLabelSelect" onchange="resetAltPageAndRender()" class="px-3 py-2 rounded-xl border border-slate-200 text-xs bg-white text-slate-700 focus:outline-none focus:border-teal-500">
+                <option value="ALL">Semua RiskLevel</option>
+                <option value="high risk">High Risk</option>
+                <option value="mid risk">Mid Risk</option>
+                <option value="low risk">Low Risk</option>
+                <option value="unknown">Tanpa Label</option>
+              </select>
+              <input type="text" id="searchAltInput" onkeyup="resetAltPageAndRender()" placeholder="Cari kode (misal A12)..." class="px-3 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-500 w-48" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <tr>
+                  <th class="py-3 px-3.5">Kode</th>
+                  <th class="py-3 px-3.5">C1: Age</th>
+                  <th class="py-3 px-3.5">C2: Systolic</th>
+                  <th class="py-3 px-3.5">C3: Diastolic</th>
+                  <th class="py-3 px-3.5">C4: BS</th>
+                  <th class="py-3 px-3.5">Temp (°F)</th>
+                  <th class="py-3 px-3.5">C5: Temp (°C)</th>
+                  <th class="py-3 px-3.5">C6: HeartRate</th>
+                  <th class="py-3 px-3.5">RiskLevel (Deskriptif)</th>
+                  <th class="py-3 px-3.5 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="alternatifTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Controls -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <p id="altTableFooter" class="text-[11px] text-slate-500">Menampilkan data...</p>
+            <div class="flex items-center gap-2">
+              <button type="button" id="altPrevBtn" onclick="changeAltPage(-1)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">&larr; Sebelumnya</button>
+              <span id="altPageIndicator" class="text-xs font-semibold text-slate-700">Hal 1</span>
+              <button type="button" id="altNextBtn" onclick="changeAltPage(1)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 disabled:opacity-40">Berikutnya &rarr;</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 3: BOBOT ENTROPY ==================== -->
+      <section id="page-entropy" class="page-section hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Kriteria Penelitian &amp; Hasil Pembobotan Objektif Entropy (Tabel 4)</h4>
+            <p class="text-xs text-slate-500">Perhitungan mengikuti Persamaan (2) Normalisasi p_ij, Persamaan (3) Nilai Entropy E_j, Persamaan (4) Diversifikasi d_j = 1 &minus; E_j, dan Persamaan (5) Bobot w_j.</p>
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <tr>
+                  <th class="py-3 px-4">Kode</th>
+                  <th class="py-3 px-4">Nama Kriteria</th>
+                  <th class="py-3 px-4">Atribut</th>
+                  <th class="py-3 px-4">Satuan</th>
+                  <th class="py-3 px-4">Tipe</th>
+                  <th class="py-3 px-4 text-right">Total &Sigma;x_ij</th>
+                  <th class="py-3 px-4 text-right">Entropy (E_j)</th>
+                  <th class="py-3 px-4 text-right">Diversifikasi (d_j)</th>
+                  <th class="py-3 px-4 text-right">Bobot (w_j)</th>
+                  <th class="py-3 px-4 text-right">Persentase (%)</th>
+                </tr>
+              </thead>
+              <tbody id="entropySummaryBody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
+            <h4 class="text-sm font-bold text-slate-900">Tahapan Matematis Entropy</h4>
+            <div class="space-y-2.5 text-xs text-slate-600">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <span class="font-semibold text-slate-800 block mb-1">1. Normalisasi Matriks (Pers. 2)</span>
+                <code class="formula-box text-[11px] text-teal-700">p_ij = x_ij / &Sigma;(x_ij)</code>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <span class="font-semibold text-slate-800 block mb-1">2. Nilai Entropy (Pers. 3)</span>
+                <code class="formula-box text-[11px] text-teal-700">E_j = -(1 / ln(m)) * &Sigma;(p_ij * ln(p_ij))</code>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <span class="font-semibold text-slate-800 block mb-1">3. Derajat Diversifikasi (Pers. 4)</span>
+                <code class="formula-box text-[11px] text-teal-700">d_j = 1 - E_j</code>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60">
+                <span class="font-semibold text-slate-800 block mb-1">4. Bobot Kriteria (Pers. 5)</span>
+                <code class="formula-box text-[11px] text-teal-700">w_j = d_j / &Sigma;(d_j)</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Visualisasi Proporsi Bobot Kriteria (w_j)</h4>
+              <p class="text-xs text-slate-500">Semakin besar variasi informasi klinis, semakin tinggi bobot kriteria yang diteruskan ke metode MARCOS</p>
+            </div>
+            <div id="entropyVisualBars" class="space-y-3.5 pt-1"></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Cuplikan Matriks Normalisasi Entropy (p_ij) — 25 Alternatif Pertama</h4>
+            <p class="text-xs text-slate-500">Nilai proporsi setiap alternatif terhadap jumlah nilai kolom kriteria</p>
+          </div>
+          <div class="overflow-x-auto max-h-80 border border-slate-200/80 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <tr>
+                  <th class="py-2.5 px-3.5">Alternatif</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i1 (Age)</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i2 (Systolic)</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i3 (Diastolic)</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i4 (BS)</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i5 (BodyTemp)</th>
+                  <th class="py-2.5 px-3.5 text-right">p_i6 (HeartRate)</th>
+                </tr>
+              </thead>
+              <tbody id="entropyNormBody" class="divide-y divide-slate-100 text-xs font-mono"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 4: HASIL MARCOS ==================== -->
+      <section id="page-marcos" class="page-section hidden space-y-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div>
+            <h4 class="text-sm font-bold text-slate-900">Solusi Ideal (AI) dan Solusi Anti-Ideal (AAI) — Kriteria Benefit</h4>
+            <p class="text-xs text-slate-500">Nilai ekstrem maksimum (AI) dan minimum (AAI) pada setiap kriteria sebagai batas referensi kompromi MARCOS (Persamaan 6–8)</p>
+          </div>
+          <div class="overflow-x-auto border border-slate-200/80 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <tr>
+                  <th class="py-2.5 px-4">Solusi Referensi</th>
+                  <th class="py-2.5 px-4 text-right">C1: Age</th>
+                  <th class="py-2.5 px-4 text-right">C2: SystolicBP</th>
+                  <th class="py-2.5 px-4 text-right">C3: DiastolicBP</th>
+                  <th class="py-2.5 px-4 text-right">C4: BS</th>
+                  <th class="py-2.5 px-4 text-right">C5: BodyTemp (°C)</th>
+                  <th class="py-2.5 px-4 text-right">C6: HeartRate</th>
+                  <th class="py-2.5 px-4 text-right">Agregat S</th>
+                </tr>
+              </thead>
+              <tbody id="marcosIdealBody" class="divide-y divide-slate-100 font-mono"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h4 class="text-sm font-bold text-slate-900">Hasil Pemeringkatan Metode Hybrid Entropy–MARCOS</h4>
+              <p class="text-xs text-slate-500">Diurutkan berdasarkan Fungsi Utilitas Akhir f(K_i) Persamaan (11) dari tertinggi ke terendah</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="searchMarcosInput" onkeyup="renderMarcosTable()" placeholder="Cari kode alternatif..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs focus:outline-none focus:border-teal-500 w-48" />
+              <button type="button" onclick="exportResultsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm transition-all">
+                <span>Ekspor Hasil SPK (.CSV)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto max-h-[540px] border border-slate-200/80 rounded-xl">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-50 sticky top-0 z-10 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <tr>
+                  <th class="py-3 px-3.5">Rank</th>
+                  <th class="py-3 px-3.5">Kode</th>
+                  <th class="py-3 px-3.5 text-right">S_i (Pers. 8)</th>
+                  <th class="py-3 px-3.5 text-right">K_i⁻ (Pers. 9)</th>
+                  <th class="py-3 px-3.5 text-right">K_i⁺ (Pers. 9)</th>
+                  <th class="py-3 px-3.5 text-right">f(K_i⁻) (Pers. 10)</th>
+                  <th class="py-3 px-3.5 text-right">f(K_i⁺) (Pers. 10)</th>
+                  <th class="py-3 px-3.5 text-right">Skor Akhir f(K_i) (Pers. 11)</th>
+                  <th class="py-3 px-3.5">RiskLevel (Deskriptif)</th>
+                </tr>
+              </thead>
+              <tbody id="marcosTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+            </table>
+          </div>
+          <p id="marcosTableFooter" class="text-[11px] text-slate-500">Menampilkan hasil peringkat MARCOS...</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== MODAL 1: TAMBAH / EDIT PASIEN ==================== -->
+  <div id="addPatientModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <h3 id="patientModalTitle" class="font-bold text-base text-slate-900">Tambah Data Alternatif Pasien Baru</h3>
+        <button type="button" onclick="closeAddModal()" class="text-slate-400 hover:text-slate-600 font-bold text-lg">✕</button>
+      </div>
+      <form id="addPatientForm" onsubmit="handleSavePatientModal(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editRowIndex" value="-1" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C1: Usia (Tahun)</label>
+            <input type="number" id="inAge" required min="10" max="80" step="1" value="32" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C4: Kadar Gula BS (mmol/L)</label>
+            <input type="number" id="inBS" required min="1" max="50" step="0.01" value="11.5" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C2: SystolicBP (mmHg)</label>
+            <input type="number" id="inSys" required min="50" max="260" step="1" value="130" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C3: DiastolicBP (mmHg)</label>
+            <input type="number" id="inDia" required min="30" max="180" step="1" value="85" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C5: Suhu Tubuh</label>
+            <div class="flex rounded-xl border border-slate-200 overflow-hidden focus-within:border-teal-500">
+              <input type="number" id="inTemp" required min="30" max="115" step="0.1" value="99.0" class="w-full px-3 py-2 focus:outline-none min-w-0" />
+              <select id="inTempUnit" class="bg-slate-50 border-l border-slate-200 px-2.5 py-2 font-semibold text-slate-700 focus:outline-none">
+                <option value="F">°F</option>
+                <option value="C">°C</option>
+              </select>
+            </div>
+            <span class="text-[10px] text-slate-400">Otomatis dikonversi ke °C untuk SPK</span>
+          </div>
+          <div>
+            <label class="block font-semibold text-slate-700 mb-1">C6: Detak Jantung (bpm)</label>
+            <input type="number" id="inHR" required min="40" max="200" step="1" value="80" class="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-teal-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-semibold text-slate-700 mb-1">RiskLevel (Informasi Deskriptif — Opsional)</label>
+          <select id="inRisk" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-teal-500">
+            <option value="unknown">- Tanpa Label (Data Pasien Baru) -</option>
+            <option value="high risk">High Risk</option>
+            <option value="mid risk">Mid Risk</option>
+            <option value="low risk">Low Risk</option>
+          </select>
+        </div>
+        <div class="pt-3 flex justify-end gap-2 border-t border-slate-100">
+          <button type="button" onclick="closeAddModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-600 font-semibold hover:bg-slate-50">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-teal-600 text-white font-semibold hover:bg-teal-700 shadow-sm">Simpan Permanen &amp; Hitung</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: PILIHAN IMPOR CSV ==================== -->
+  <div id="csvImportOptionModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div>
+        <h3 class="font-bold text-base text-slate-900">Konfirmasi Impor Dataset CSV</h3>
+        <p id="csvImportSummaryText" class="text-xs text-slate-500 mt-1">Ditemukan 0 baris valid pada file.</p>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Saat ini sudah terdapat <strong id="existingCountText">0</strong> data tersimpan di browser Anda. Pilih metode impor yang diinginkan:
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="confirmCSVImport('replace')" class="p-3.5 rounded-xl border-2 border-teal-600 bg-teal-50/50 hover:bg-teal-50 text-left transition-all">
+          <span class="text-xs font-bold text-teal-800 block">Timpa Semua Data</span>
+          <span class="text-[11px] text-teal-600 mt-0.5 block">Ganti seluruh data lama dengan file CSV ini</span>
+        </button>
+        <button type="button" onclick="confirmCSVImport('append')" class="p-3.5 rounded-xl border-2 border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 text-left transition-all">
+          <span class="text-xs font-bold text-slate-800 block">Gabungkan (Append)</span>
+          <span class="text-[11px] text-slate-500 mt-0.5 block">Tambahkan baris CSV ke daftar data saat ini</span>
+        </button>
+      </div>
+      <div class="flex justify-end pt-2 border-t border-slate-100">
+        <button type="button" onclick="cancelCSVImport()" class="px-4 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-700">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KONFIRMASI RESET DATA ==================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <div>
+        <h3 class="font-bold text-base text-slate-900">Reset Dataset Browser?</h3>
+        <p class="text-xs text-slate-500 mt-1">Tindakan ini akan mengembalikan dataset ke data simulasi awal (122 baris).</p>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        Pastikan Anda sudah menekan <strong>Backup Dataset (.CSV)</strong> terlebih dahulu jika ingin menyimpan data yang sudah diinput.
+      </p>
+      <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+        <button type="button" onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
+        <button type="button" onclick="executeResetData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm">Ya, Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE (100% SELF-CONTAINED) ==================== -->
+  <script>
+    const STORAGE_DATA_KEY = 'spk_maternal_dataset_v2';
+    const STORAGE_META_KEY = 'spk_maternal_meta_v2';
+
+    let rawDataset = [];
+    let processedData = [];
+    let spkResults = null;
+    let pendingCSVRows = [];
+    let pendingCSVFileName = '';
+    let altCurrentPage = 1;
+    const ALT_PAGE_SIZE = 50;
+
+    const CRITERIA_META = [
+      { code: 'C1', name: 'Usia ibu hamil', attr: 'Age', unit: 'Tahun', type: 'Benefit', color: 'bg-teal-500' },
+      { code: 'C2', name: 'Tekanan darah sistolik', attr: 'SystolicBP', unit: 'mmHg', type: 'Benefit', color: 'bg-sky-500' },
+      { code: 'C3', name: 'Tekanan darah diastolik', attr: 'DiastolicBP', unit: 'mmHg', type: 'Benefit', color: 'bg-indigo-500' },
+      { code: 'C4', name: 'Kadar gula darah', attr: 'BS', unit: 'mmol/L', type: 'Benefit', color: 'bg-amber-500' },
+      { code: 'C5', name: 'Suhu tubuh', attr: 'BodyTemp', unit: '°C', type: 'Benefit', color: 'bg-rose-500' },
+      { code: 'C6', name: 'Detak jantung', attr: 'HeartRate', unit: 'bpm', type: 'Benefit', color: 'bg-emerald-500' }
+    ];
+
+    const PAGE_INFO = {
+      dashboard: { title: 'Dashboard Sistem Pendukung Keputusan', sub: 'Implementasi Metode Hybrid Entropy dan MARCOS' },
+      alternatif: { title: 'Data Alternatif & Preprocessing', sub: 'Pengelolaan data pasien, pemeriksaan duplikat, dan konversi suhu (°F → °C)' },
+      entropy: { title: 'Pembobotan Objektif (Metode Entropy)', sub: 'Perhitungan normalisasi p_ij, nilai entropy E_j, diversifikasi d_j, dan bobot w_j' },
+      marcos: { title: 'Hasil Pemeringkatan Metode MARCOS', sub: 'Measurement of Alternatives and Ranking according to Compromise Solution f(K_i)' }
+    };
+
+    function generateRepresentativeDataset() {
+      const templates = [
+        { age: 35, sys: 140, dia: 90, bs: 15.0, tempF: 98.0, hr: 77, risk: 'high risk' },
+        { age: 40, sys: 140, dia: 100, bs: 18.0, tempF: 98.0, hr: 90, risk: 'high risk' },
+        { age: 48, sys: 140, dia: 90, bs: 15.0, tempF: 98.0, hr: 90, risk: 'high risk' },
+        { age: 50, sys: 140, dia: 90, bs: 15.0, tempF: 98.0, hr: 90, risk: 'high risk' },
+        { age: 25, sys: 140, dia: 100, bs: 7.01, tempF: 98.0, hr: 80, risk: 'high risk' },
+        { age: 30, sys: 140, dia: 100, bs: 15.0, tempF: 98.0, hr: 70, risk: 'high risk' },
+        { age: 55, sys: 140, dia: 95, bs: 19.0, tempF: 98.0, hr: 77, risk: 'high risk' },
+        { age: 32, sys: 140, dia: 90, bs: 18.0, tempF: 98.0, hr: 88, risk: 'high risk' },
+        { age: 42, sys: 130, dia: 80, bs: 18.0, tempF: 98.0, hr: 70, risk: 'high risk' },
+        { age: 38, sys: 135, dia: 85, bs: 16.0, tempF: 101.0, hr: 86, risk: 'high risk' },
+        { age: 29, sys: 130, dia: 85, bs: 15.0, tempF: 100.0, hr: 82, risk: 'high risk' },
+        { age: 45, sys: 140, dia: 95, bs: 17.0, tempF: 99.0, hr: 85, risk: 'high risk' },
+        { age: 29, sys: 130, dia: 70, bs: 8.0, tempF: 98.0, hr: 78, risk: 'mid risk' },
+        { age: 23, sys: 130, dia: 70, bs: 7.01, tempF: 98.0, hr: 78, risk: 'mid risk' },
+        { age: 35, sys: 120, dia: 60, bs: 6.1, tempF: 98.0, hr: 76, risk: 'mid risk' },
+        { age: 22, sys: 120, dia: 85, bs: 7.5, tempF: 101.0, hr: 80, risk: 'mid risk' },
+        { age: 28, sys: 120, dia: 80, bs: 7.9, tempF: 100.0, hr: 76, risk: 'mid risk' },
+        { age: 31, sys: 120, dia: 80, bs: 7.8, tempF: 99.5, hr: 75, risk: 'mid risk' },
+        { age: 19, sys: 120, dia: 80, bs: 7.0, tempF: 101.0, hr: 70, risk: 'mid risk' },
+        { age: 27, sys: 120, dia: 75, bs: 8.2, tempF: 99.0, hr: 74, risk: 'mid risk' },
+        { age: 33, sys: 115, dia: 80, bs: 7.7, tempF: 99.0, hr: 77, risk: 'mid risk' },
+        { age: 26, sys: 120, dia: 80, bs: 7.5, tempF: 98.5, hr: 75, risk: 'mid risk' },
+        { age: 23, sys: 90, dia: 60, bs: 7.01, tempF: 98.0, hr: 76, risk: 'low risk' },
+        { age: 25, sys: 100, dia: 70, bs: 6.8, tempF: 98.0, hr: 70, risk: 'low risk' },
+        { age: 21, sys: 90, dia: 65, bs: 6.9, tempF: 98.0, hr: 72, risk: 'low risk' },
+        { age: 24, sys: 110, dia: 70, bs: 7.1, tempF: 98.0, hr: 74, risk: 'low risk' },
+        { age: 28, sys: 110, dia: 75, bs: 7.2, tempF: 98.0, hr: 70, risk: 'low risk' },
+        { age: 22, sys: 100, dia: 65, bs: 6.7, tempF: 98.0, hr: 68, risk: 'low risk' },
+        { age: 30, sys: 110, dia: 70, bs: 7.3, tempF: 98.0, hr: 72, risk: 'low risk' },
+        { age: 26, sys: 105, dia: 70, bs: 7.0, tempF: 98.0, hr: 71, risk: 'low risk' },
+        { age: 27, sys: 110, dia: 75, bs: 7.4, tempF: 98.2, hr: 73, risk: 'low risk' },
+        { age: 20, sys: 95, dia: 60, bs: 6.5, tempF: 98.0, hr: 66, risk: 'low risk' }
+      ];
+
+      const rows = [];
+      for (let i = 0; i < 120; i++) {
+        const base = templates[i % templates.length];
+        rows.push({
+          Age: base.age,
+          SystolicBP: base.sys,
+          DiastolicBP: base.dia,
+          BS: base.bs,
+          BodyTemp: base.tempF,
+          HeartRate: base.hr,
+          RiskLevel: base.risk
+        });
+      }
+      rows.push({ Age: 28, SystolicBP: 120, DiastolicBP: 80, BS: 7.9, BodyTemp: 100.0, HeartRate: 76, RiskLevel: 'low risk' });
+      rows.push({ Age: 25, SystolicBP: 100, DiastolicBP: 70, BS: 6.8, BodyTemp: 98.0, HeartRate: 70, RiskLevel: 'mid risk' });
+      return rows;
+    }
+
+    // ==================== PREPROCESSING ====================
+    function runPreprocessing(data) {
+      let nullCount = 0;
+      const fullRowSet = new Set();
+      let duplicateCount = 0;
+      const riskCounts = { 'low risk': 0, 'mid risk': 0, 'high risk': 0, 'unknown': 0 };
+
+      const cleaned = data.map((row, idx) => {
+        const age = parseFloat(row.Age);
+        const sys = parseFloat(row.SystolicBP);
+        const dia = parseFloat(row.DiastolicBP);
+        const bs = parseFloat(row.BS);
+        const tempRaw = parseFloat(row.BodyTemp);
+        const hr = parseFloat(row.HeartRate);
+        const risk = String(row.RiskLevel || 'unknown').trim().toLowerCase();
+
+        if ([age, sys, dia, bs, tempRaw, hr].some(v => isNaN(v))) {
+          nullCount++;
+        }
+
+        const tempC = tempRaw > 50 ? (tempRaw - 32) * (5 / 9) : tempRaw;
+        const tempF = tempRaw > 50 ? tempRaw : (tempRaw * 9 / 5) + 32;
+
+        const fullKey = `${age}|${sys}|${dia}|${bs}|${tempRaw}|${hr}|${risk}`;
+        if (fullRowSet.has(fullKey)) {
+          duplicateCount++;
+        } else {
+          fullRowSet.add(fullKey);
+        }
+
+        if (riskCounts[risk] !== undefined) {
+          riskCounts[risk]++;
+        } else {
+          riskCounts.unknown++;
+        }
+
+        return {
+          index: idx,
+          code: `A${idx + 1}`,
+          age,
+          sys,
+          dia,
+          bs,
+          tempF,
+          tempC,
+          hr,
+          risk: risk || 'unknown',
+          criteria: [age, sys, dia, bs, tempC, hr]
+        };
+      });
+
+      return {
+        items: cleaned,
+        stats: {
+          totalRows: cleaned.length,
+          nullCount,
+          duplicateCount,
+          riskCounts
+        }
+      };
+    }
+
+    // ==================== HYBRID ENTROPY & MARCOS ====================
+    function calculateSPK(items) {
+      const m = items.length;
+      const n = 6;
+      if (m === 0) return null;
+
+      // 1. Pembobotan Objektif Shannon Entropy (Persamaan 2 - 5)
+      const colSums = new Array(n).fill(0);
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j < n; j++) {
+          colSums[j] += items[i].criteria[j];
+        }
+      }
+
+      const pMatrix = items.map(item =>
+        item.criteria.map((val, j) => (colSums[j] === 0 ? 0 : val / colSums[j]))
+      );
+
+      const kConst = m > 1 ? 1 / Math.log(m) : 0;
+      const E = new Array(n).fill(0);
+      for (let j = 0; j < n; j++) {
+        let sumPLnP = 0;
+        for (let i = 0; i < m; i++) {
+          const p = pMatrix[i][j];
+          if (p > 0) {
+            sumPLnP += p * Math.log(p);
+          }
+        }
+        E[j] = -kConst * sumPLnP;
+      }
+
+      const d = E.map(ej => 1 - ej);
+      const sumD = d.reduce((acc, val) => acc + val, 0);
+      const weights = sumD === 0 ? new Array(n).fill(1 / n) : d.map(dj => dj / sumD);
+
+      // 2. Pemeringkatan Metode MARCOS (Persamaan 6 - 11)
+      const AI = new Array(n).fill(-Infinity);
+      const AAI = new Array(n).fill(Infinity);
+      for (let i = 0; i < m; i++) {
+        for (let j = 0; j < n; j++) {
+          const val = items[i].criteria[j];
+          if (val > AI[j]) AI[j] = val;
+          if (val < AAI[j]) AAI[j] = val;
+        }
+      }
+
+      let S_AI = 0;
+      let S_AAI = 0;
+      for (let j = 0; j < n; j++) {
+        const n_ai = AI[j] === 0 ? 0 : AI[j] / AI[j];
+        const n_aai = AI[j] === 0 ? 0 : AAI[j] / AI[j];
+        S_AI += n_ai * weights[j];
+        S_AAI += n_aai * weights[j];
+      }
+
+      const marcosResults = items.map((item) => {
+        let S_i = 0;
+        for (let j = 0; j < n; j++) {
+          const n_ij = AI[j] === 0 ? 0 : item.criteria[j] / AI[j];
+          S_i += n_ij * weights[j];
+        }
+
+        const kMinus = S_AAI === 0 ? 0 : S_i / S_AAI;
+        const kPlus = S_AI === 0 ? 0 : S_i / S_AI;
+
+        const denomK = kPlus + kMinus;
+        const fKMinus = denomK === 0 ? 0 : kPlus / denomK;
+        const fKPlus = denomK === 0 ? 0 : kMinus / denomK;
+
+        const termPlus = fKPlus === 0 ? 0 : (1 - fKPlus) / fKPlus;
+        const termMinus = fKMinus === 0 ? 0 : (1 - fKMinus) / fKMinus;
+        const fKi = denomK / (1 + termPlus + termMinus);
+
+        return {
+          ...item,
+          S_i,
+          kMinus,
+          kPlus,
+          fKMinus,
+          fKPlus,
+          fKi
+        };
+      });
+
+      const marcosSorted = [...marcosResults].sort((a, b) => b.fKi - a.fKi || a.index - b.index);
+      marcosSorted.forEach((row, idx) => {
+        row.marcosRank = idx + 1;
+      });
+
+      return {
+        entropy: { colSums, pMatrix, E, d, weights },
+        marcos: { AI, AAI, S_AI, S_AAI, sorted: marcosSorted }
+      };
+    }
+
+    // ==================== STORAGE & RENDERING ====================
+    function saveDatasetToStorage(datasetLabel = null) {
+      try {
+        localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(rawDataset));
+        const existingMeta = JSON.parse(localStorage.getItem(STORAGE_META_KEY) || '{}');
+        const updatedMeta = {
+          label: datasetLabel || existingMeta.label || 'Dataset Tersimpan di Browser',
+          updatedAt: new Date().toLocaleTimeString('id-ID')
+        };
+        localStorage.setItem(STORAGE_META_KEY, JSON.stringify(updatedMeta));
+        const syncEl = document.getElementById('storageSyncIndicator');
+        if (syncEl) {
+          syncEl.textContent = `Tersimpan (${updatedMeta.updatedAt})`;
+        }
+        return updatedMeta.label;
+      } catch (e) {
+        showToast('Penyimpanan browser penuh. Gunakan tombol Backup Dataset (.CSV).', 'error');
+        return datasetLabel;
+      }
+    }
+
+    function loadDatasetFromStorage() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_DATA_KEY);
+        const savedMeta = JSON.parse(localStorage.getItem(STORAGE_META_KEY) || '{}');
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return {
+              rows: parsed,
+              label: savedMeta.label || 'Dataset Tersimpan di Browser',
+              updatedAt: savedMeta.updatedAt || ''
+            };
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function riskBadge(risk) {
+      const r = (risk || '').toLowerCase();
+      if (r === 'high risk') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-800">High Risk</span>`;
+      if (r === 'mid risk') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Mid Risk</span>`;
+      if (r === 'low risk') return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Low Risk</span>`;
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600">Tanpa Label</span>`;
+    }
+
+    function refreshAllUI(datasetLabel = null, persist = true) {
+      let activeLabel = datasetLabel;
+      if (persist) {
+        activeLabel = saveDatasetToStorage(datasetLabel);
+      }
+
+      const prep = runPreprocessing(rawDataset);
+      processedData = prep.items;
+      spkResults = calculateSPK(processedData);
+
+      if (activeLabel) {
+        document.getElementById('sidebarDatasetLabel').textContent = activeLabel;
+      }
+      document.getElementById('sidebarBadgeCount').textContent = `${prep.stats.totalRows} Baris`;
+
+      // Dashboard KPI
+      document.getElementById('statTotalAlt').textContent = prep.stats.totalRows.toLocaleString('id-ID');
+      document.getElementById('statDupInfo').textContent = `${prep.stats.duplicateCount} baris duplikat dipertahankan`;
+
+      const top1 = spkResults && spkResults.marcos.sorted[0];
+      if (top1) {
+        document.getElementById('statTopAlt').textContent = top1.code;
+        document.getElementById('statTopScore').textContent = `Skor utilitas f(K_i): ${top1.fKi.toFixed(6)}`;
+      } else {
+        document.getElementById('statTopAlt').textContent = '-';
+        document.getElementById('statTopScore').textContent = 'Skor utilitas f(K_i): -';
+      }
+
+      // Preprocessing Stats (Tabel 3)
+      document.getElementById('prepTotalRows').textContent = `${prep.stats.totalRows.toLocaleString('id-ID')} baris`;
+      document.getElementById('prepNullCount').textContent = prep.stats.nullCount;
+      document.getElementById('prepDupRows').textContent = prep.stats.duplicateCount.toLocaleString('id-ID');
+      document.getElementById('altCountLabel').textContent = prep.stats.totalRows.toLocaleString('id-ID');
+
+      const rc = prep.stats.riskCounts;
+      document.getElementById('riskDistributionInfo').innerHTML = `
+        <strong>Distribusi Atribut Deskriptif RiskLevel (${prep.stats.totalRows} baris):</strong> 
+        Low Risk = <span class="font-bold text-emerald-700">${rc['low risk']}</span> | 
+        Mid Risk = <span class="font-bold text-amber-700">${rc['mid risk']}</span> | 
+        High Risk = <span class="font-bold text-rose-700">${rc['high risk']}</span>
+        ${rc.unknown > 0 ? ` | Tanpa Label = <span class="font-bold text-slate-600">${rc.unknown}</span>` : ''}
+      `;
+
+      // Dashboard Weight Bars
+      const weights = spkResults.entropy.weights;
+      document.getElementById('dashboardWeightBars').innerHTML = CRITERIA_META.map((c, j) => {
+        const pct = (weights[j] * 100).toFixed(2);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-700">${c.code} — ${c.name} (${c.attr})</span>
+              <span class="font-bold text-teal-700">${pct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${c.color} h-full rounded-full" style="width: ${Math.min(100, pct)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Dashboard Top 5 MARCOS
+      const top5List = spkResults.marcos.sorted.slice(0, 5);
+      document.getElementById('dashboardTop5Body').innerHTML = top5List.map((row, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-bold text-teal-700">#${idx + 1}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900">${row.code}</td>
+          <td class="py-2.5 px-3 text-slate-600">${row.age} thn &bull; ${row.sys}/${row.dia}</td>
+          <td class="py-2.5 px-3 font-mono text-slate-700">${row.bs.toFixed(2)}</td>
+          <td class="py-2.5 px-3 font-mono font-bold text-slate-900">${row.fKi.toFixed(6)}</td>
+          <td class="py-2.5 px-3">${riskBadge(row.risk)}</td>
+        </tr>
+      `).join('');
+
+      renderAlternatifTable();
+      renderEntropySection();
+      renderMarcosSection();
+    }
+
+    function resetAltPageAndRender() {
+      altCurrentPage = 1;
+      renderAlternatifTable();
+    }
+
+    function changeAltPage(delta) {
+      altCurrentPage += delta;
+      renderAlternatifTable();
+    }
+
+    function renderAlternatifTable() {
+      const search = document.getElementById('searchAltInput').value.trim().toLowerCase();
+      const filterRisk = document.getElementById('filterLabelSelect').value;
+
+      const filtered = processedData.filter(item => {
+        const matchSearch = !search || item.code.toLowerCase().includes(search);
+        const matchRisk = filterRisk === 'ALL' || item.risk === filterRisk;
+        return matchSearch && matchRisk;
+      });
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ALT_PAGE_SIZE));
+      if (altCurrentPage > totalPages) altCurrentPage = totalPages;
+      if (altCurrentPage < 1) altCurrentPage = 1;
+
+      const startIdx = (altCurrentPage - 1) * ALT_PAGE_SIZE;
+      const slice = filtered.slice(startIdx, startIdx + ALT_PAGE_SIZE);
+
+      document.getElementById('alternatifTableBody').innerHTML = slice.map(item => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="py-2.5 px-3.5 font-bold text-slate-900">${item.code}</td>
+          <td class="py-2.5 px-3.5 text-slate-700">${item.age}</td>
+          <td class="py-2.5 px-3.5 text-slate-700">${item.sys}</td>
+          <td class="py-2.5 px-3.5 text-slate-700">${item.dia}</td>
+          <td class="py-2.5 px-3.5 font-mono text-slate-700">${item.bs.toFixed(2)}</td>
+          <td class="py-2.5 px-3.5 font-mono text-slate-500">${item.tempF.toFixed(1)} °F</td>
+          <td class="py-2.5 px-3.5 font-mono font-semibold text-teal-700">${item.tempC.toFixed(2)} °C</td>
+          <td class="py-2.5 px-3.5 text-slate-700">${item.hr}</td>
+          <td class="py-2.5 px-3.5">${riskBadge(item.risk)}</td>
+          <td class="py-2.5 px-3.5 text-center">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="openEditModal(${item.index})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-teal-100 text-slate-700 hover:text-teal-800 text-[11px] font-semibold transition-colors">Edit</button>
+              <button type="button" onclick="deleteAlternative(${item.index})" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-rose-100 text-slate-700 hover:text-rose-800 text-[11px] font-semibold transition-colors">Hapus</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('altTableFooter').textContent =
+        `Menampilkan ${filtered.length === 0 ? 0 : startIdx + 1}–${startIdx + slice.length} dari ${filtered.length} data terfilter (Total: ${processedData.length} alternatif).`;
+      document.getElementById('altPageIndicator').textContent = `Hal ${altCurrentPage} / ${totalPages}`;
+      document.getElementById('altPrevBtn').disabled = altCurrentPage <= 1;
+      document.getElementById('altNextBtn').disabled = altCurrentPage >= totalPages;
+    }
+
+    function renderEntropySection() {
+      const { colSums, pMatrix, E, d, weights } = spkResults.entropy;
+
+      document.getElementById('entropySummaryBody').innerHTML = CRITERIA_META.map((c, j) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-bold text-teal-700">${c.code}</td>
+          <td class="py-3 px-4 font-medium text-slate-900">${c.name}</td>
+          <td class="py-3 px-4 font-mono text-slate-600">${c.attr}</td>
+          <td class="py-3 px-4 text-slate-600">${c.unit}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-semibold text-[11px]">${c.type}</span></td>
+          <td class="py-3 px-4 text-right font-mono text-slate-700">${colSums[j].toFixed(2)}</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-700">${E[j].toFixed(6)}</td>
+          <td class="py-3 px-4 text-right font-mono text-slate-700">${d[j].toFixed(6)}</td>
+          <td class="py-3 px-4 text-right font-mono font-bold text-slate-900">${weights[j].toFixed(6)}</td>
+          <td class="py-3 px-4 text-right font-bold text-teal-600">${(weights[j] * 100).toFixed(2)}%</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('entropyVisualBars').innerHTML = CRITERIA_META.map((c, j) => {
+        const pct = (weights[j] * 100).toFixed(2);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold text-slate-800">${c.code}: ${c.name} (${c.attr})</span>
+              <span class="font-mono font-bold text-teal-700">w = ${weights[j].toFixed(4)} (${pct}%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${c.color} h-full rounded-full" style="width: ${Math.min(100, pct)}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('entropyNormBody').innerHTML = processedData.slice(0, 25).map((item, i) => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3.5 font-sans font-semibold text-slate-800">${item.code}</td>
+          ${pMatrix[i].map(val => `<td class="py-2 px-3.5 text-right text-slate-600">${val.toFixed(6)}</td>`).join('')}
+        </tr>
+      `).join('');
+    }
+
+    function renderMarcosSection() {
+      const { AI, AAI, S_AI, S_AAI } = spkResults.marcos;
+      document.getElementById('marcosIdealBody').innerHTML = `
+        <tr class="bg-emerald-50/40">
+          <td class="py-2.5 px-4 font-sans font-bold text-emerald-800">Solusi Ideal (AI) — Max</td>
+          ${AI.map(v => `<td class="py-2.5 px-4 text-right text-slate-800">${v.toFixed(2)}</td>`).join('')}
+          <td class="py-2.5 px-4 text-right font-bold text-emerald-700">${S_AI.toFixed(6)}</td>
+        </tr>
+        <tr class="bg-rose-50/40">
+          <td class="py-2.5 px-4 font-sans font-bold text-rose-800">Solusi Anti-Ideal (AAI) — Min</td>
+          ${AAI.map(v => `<td class="py-2.5 px-4 text-right text-slate-800">${v.toFixed(2)}</td>`).join('')}
+          <td class="py-2.5 px-4 text-right font-bold text-rose-700">${S_AAI.toFixed(6)}</td>
+        </tr>
+      `;
+      renderMarcosTable();
+    }
+
+    function renderMarcosTable() {
+      const search = document.getElementById('searchMarcosInput').value.trim().toLowerCase();
+      const filtered = spkResults.marcos.sorted.filter(r => !search || r.code.toLowerCase().includes(search));
+      const shown = filtered.slice(0, 300);
+
+      document.getElementById('marcosTableBody').innerHTML = shown.map(row => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3.5 font-bold text-teal-700">#${row.marcosRank}</td>
+          <td class="py-2.5 px-3.5 font-semibold text-slate-900">${row.code}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono text-slate-600">${row.S_i.toFixed(5)}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono text-slate-600">${row.kMinus.toFixed(5)}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono text-slate-600">${row.kPlus.toFixed(5)}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono text-slate-700">${row.fKMinus.toFixed(5)}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono text-slate-700">${row.fKPlus.toFixed(5)}</td>
+          <td class="py-2.5 px-3.5 text-right font-mono font-bold text-slate-900 bg-teal-50/40">${row.fKi.toFixed(6)}</td>
+          <td class="py-2.5 px-3.5">${riskBadge(row.risk)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('marcosTableFooter').textContent =
+        `Menampilkan ${shown.length} dari ${filtered.length} alternatif terurut (gunakan Ekspor Hasil SPK .CSV untuk mengunduh seluruh ${spkResults.marcos.sorted.length} peringkat).`;
+    }
+
+    // ==================== CSV PARSER, IMPORT & EXPORT ====================
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const delimiter = lines[0].includes(';') ? ';' : ',';
+      const headers = lines[0].split(delimiter).map(h => h.trim().replace(/^"|"$/g, ''));
+
+      const parsed = [];
+      for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const cols = lines[i].split(delimiter).map(c => c.trim().replace(/^"|"$/g, ''));
+        const rowObj = {};
+        headers.forEach((h, idx) => {
+          rowObj[h] = cols[idx];
+        });
+
+        const age = parseFloat(rowObj.Age ?? rowObj.age ?? cols[0]);
+        const sys = parseFloat(rowObj.SystolicBP ?? rowObj.systolicbp ?? cols[1]);
+        const dia = parseFloat(rowObj.DiastolicBP ?? rowObj.diastolicbp ?? cols[2]);
+        const bs = parseFloat(rowObj.BS ?? rowObj.bs ?? cols[3]);
+        const temp = parseFloat(rowObj.BodyTemp ?? rowObj.bodytemp ?? cols[4]);
+        const hr = parseFloat(rowObj.HeartRate ?? rowObj.heartrate ?? cols[5]);
+        const risk = rowObj.RiskLevel ?? rowObj.risklevel ?? cols[6] ?? 'unknown';
+
+        if (![age, sys, dia, bs, temp, hr].some(v => isNaN(v))) {
+          parsed.push({
+            Age: age,
+            SystolicBP: sys,
+            DiastolicBP: dia,
+            BS: bs,
+            BodyTemp: temp,
+            HeartRate: hr,
+            RiskLevel: risk
+          });
+        }
+      }
+      return parsed;
+    }
+
+    function handleCSVUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const rows = parseCSV(e.target.result);
+          if (rows.length === 0) {
+            showToast('File CSV kosong atau kolom tidak valid.', 'error');
+            return;
+          }
+          pendingCSVRows = rows;
+          pendingCSVFileName = file.name;
+          document.getElementById('csvImportSummaryText').textContent = `Ditemukan ${rows.length} baris valid pada "${file.name}".`;
+          document.getElementById('existingCountText').textContent = rawDataset.length;
+          document.getElementById('csvImportOptionModal').classList.remove('hidden');
+        } catch (err) {
+          showToast('Gagal membaca file CSV.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function confirmCSVImport(mode) {
+      if (!pendingCSVRows || pendingCSVRows.length === 0) return;
+      if (mode === 'append') {
+        rawDataset = [...rawDataset, ...pendingCSVRows];
+        refreshAllUI(`Dataset Gabungan (+${pendingCSVRows.length} baris dari ${pendingCSVFileName})`, true);
+        showToast(`Berhasil menggabungkan ${pendingCSVRows.length} baris baru! Total: ${rawDataset.length} baris.`, 'success');
+      } else {
+        rawDataset = [...pendingCSVRows];
+        refreshAllUI(`File aktif: ${pendingCSVFileName} (${rawDataset.length} baris)`, true);
+        showToast(`Berhasil memuat ${pendingCSVRows.length} baris dari "${pendingCSVFileName}" & menyimpan di browser!`, 'success');
+      }
+      pendingCSVRows = [];
+      pendingCSVFileName = '';
+      document.getElementById('csvImportOptionModal').classList.add('hidden');
+    }
+
+    function cancelCSVImport() {
+      pendingCSVRows = [];
+      pendingCSVFileName = '';
+      document.getElementById('csvImportOptionModal').classList.add('hidden');
+    }
+
+    function exportDatasetCSV() {
+      if (!rawDataset || rawDataset.length === 0) return;
+      const headers = ['Age', 'SystolicBP', 'DiastolicBP', 'BS', 'BodyTemp', 'HeartRate', 'RiskLevel'];
+      const lines = [headers.join(',')];
+      rawDataset.forEach(r => {
+        lines.push([r.Age, r.SystolicBP, r.DiastolicBP, r.BS, r.BodyTemp, r.HeartRate, r.RiskLevel || 'unknown'].join(','));
+      });
+      downloadCSVFile(lines.join('\n'), `Dataset_Maternal_Health_Risk_${rawDataset.length}_Baris.csv`);
+      showToast(`Backup dataset (${rawDataset.length} baris) berhasil diunduh.`, 'success');
+    }
+
+    function exportResultsCSV() {
+      if (!spkResults) return;
+      const headers = [
+        'Rank_MARCOS', 'Kode', 'Age', 'SystolicBP', 'DiastolicBP', 'BS',
+        'BodyTemp_F', 'BodyTemp_C', 'HeartRate', 'RiskLevel_Deskriptif',
+        'S_i', 'K_Minus', 'K_Plus', 'fK_Minus', 'fK_Plus', 'MARCOS_fKi'
+      ];
+      const lines = [headers.join(',')];
+      spkResults.marcos.sorted.forEach(r => {
+        lines.push([
+          r.marcosRank, r.code, r.age, r.sys, r.dia, r.bs,
+          r.tempF.toFixed(1), r.tempC.toFixed(2), r.hr, `"${r.risk}"`,
+          r.S_i.toFixed(6), r.kMinus.toFixed(6), r.kPlus.toFixed(6),
+          r.fKMinus.toFixed(6), r.fKPlus.toFixed(6), r.fKi.toFixed(6)
+        ].join(','));
+      });
+      downloadCSVFile(lines.join('\n'), 'Hasil_SPK_Hybrid_Entropy_MARCOS.csv');
+      showToast('Hasil pemeringkatan Hybrid Entropy–MARCOS berhasil diekspor ke CSV.', 'success');
+    }
+
+    function downloadCSVFile(content, filename) {
+      const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // ==================== CRUD PASIEN & MODAL CONTROLS ====================
+    function normalizeTempToF(val, unit) {
+      return unit === 'C' ? Number(((val * 9 / 5) + 32).toFixed(2)) : val;
+    }
+
+    function handleInlineAddPatient(e) {
+      e.preventDefault();
+      const tempVal = parseFloat(document.getElementById('inlineTemp').value);
+      const tempUnit = document.getElementById('inlineTempUnit').value;
+      rawDataset.push({
+        Age: parseFloat(document.getElementById('inlineAge').value),
+        SystolicBP: parseFloat(document.getElementById('inlineSys').value),
+        DiastolicBP: parseFloat(document.getElementById('inlineDia').value),
+        BS: parseFloat(document.getElementById('inlineBS').value),
+        BodyTemp: normalizeTempToF(tempVal, tempUnit),
+        HeartRate: parseFloat(document.getElementById('inlineHR').value),
+        RiskLevel: document.getElementById('inlineRisk').value
+      });
+      document.getElementById('inlineAddForm').reset();
+      refreshAllUI();
+      showToast(`Pasien baru (A${rawDataset.length}) berhasil ditambahkan & tersimpan permanen!`, 'success');
+    }
+
+    function openAddModal() {
+      document.getElementById('editRowIndex').value = '-1';
+      document.getElementById('patientModalTitle').textContent = 'Tambah Data Alternatif Pasien Baru';
+      document.getElementById('inAge').value = 32;
+      document.getElementById('inSys').value = 130;
+      document.getElementById('inDia').value = 85;
+      document.getElementById('inBS').value = 11.5;
+      document.getElementById('inTemp').value = 99.0;
+      document.getElementById('inTempUnit').value = 'F';
+      document.getElementById('inHR').value = 80;
+      document.getElementById('inRisk').value = 'unknown';
+      document.getElementById('addPatientModal').classList.remove('hidden');
+    }
+
+    function openEditModal(index) {
+      const row = rawDataset[index];
+      if (!row) return;
+      document.getElementById('editRowIndex').value = String(index);
+      document.getElementById('patientModalTitle').textContent = `Edit Data Alternatif A${index + 1}`;
+      document.getElementById('inAge').value = row.Age;
+      document.getElementById('inSys').value = row.SystolicBP;
+      document.getElementById('inDia').value = row.DiastolicBP;
+      document.getElementById('inBS').value = row.BS;
+      const tRaw = parseFloat(row.BodyTemp);
+      if (tRaw > 50) {
+        document.getElementById('inTemp').value = tRaw;
+        document.getElementById('inTempUnit').value = 'F';
+      } else {
+        document.getElementById('inTemp').value = tRaw;
+        document.getElementById('inTempUnit').value = 'C';
+      }
+      document.getElementById('inHR').value = row.HeartRate;
+      document.getElementById('inRisk').value = (row.RiskLevel || 'unknown').toLowerCase();
+      document.getElementById('addPatientModal').classList.remove('hidden');
+    }
+
+    function closeAddModal() {
+      document.getElementById('addPatientModal').classList.add('hidden');
+    }
+
+    function handleSavePatientModal(e) {
+      e.preventDefault();
+      const editIdx = parseInt(document.getElementById('editRowIndex').value, 10);
+      const tempVal = parseFloat(document.getElementById('inTemp').value);
+      const tempUnit = document.getElementById('inTempUnit').value;
+      const updatedRow = {
+        Age: parseFloat(document.getElementById('inAge').value),
+        SystolicBP: parseFloat(document.getElementById('inSys').value),
+        DiastolicBP: parseFloat(document.getElementById('inDia').value),
+        BS: parseFloat(document.getElementById('inBS').value),
+        BodyTemp: normalizeTempToF(tempVal, tempUnit),
+        HeartRate: parseFloat(document.getElementById('inHR').value),
+        RiskLevel: document.getElementById('inRisk').value
+      };
+
+      if (editIdx >= 0 && editIdx < rawDataset.length) {
+        rawDataset[editIdx] = updatedRow;
+        closeAddModal();
+        refreshAllUI();
+        showToast(`Data alternatif A${editIdx + 1} berhasil diperbarui & tersimpan!`, 'success');
+      } else {
+        rawDataset.push(updatedRow);
+        closeAddModal();
+        refreshAllUI();
+        showToast(`Alternatif baru (A${rawDataset.length}) berhasil ditambahkan & tersimpan permanen!`, 'success');
+      }
+    }
+
+    function deleteAlternative(index) {
+      if (rawDataset.length <= 2) {
+        showToast('Minimal harus tersisa 2 alternatif agar perhitungan Entropy tetap valid.', 'error');
+        return;
+      }
+      const deletedCode = `A${index + 1}`;
+      rawDataset.splice(index, 1);
+      refreshAllUI();
+      showToast(`Baris ${deletedCode} berhasil dihapus.`, 'success');
+    }
+
+    function openResetConfirmModal() {
+      document.getElementById('resetConfirmModal').classList.remove('hidden');
+    }
+
+    function closeResetConfirmModal() {
+      document.getElementById('resetConfirmModal').classList.add('hidden');
+    }
+
+    function executeResetData() {
+      localStorage.removeItem(STORAGE_DATA_KEY);
+      localStorage.removeItem(STORAGE_META_KEY);
+      rawDataset = generateRepresentativeDataset();
+      closeResetConfirmModal();
+      refreshAllUI('Dataset Simulasi UCI Maternal Health Risk (122 baris)', true);
+      showToast('Dataset berhasil di-reset ke simulasi awal.', 'success');
+    }
+
+    // ==================== NAVIGATION & TOAST ====================
+    function switchPage(pageKey) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageKey}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.page === pageKey) {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium bg-teal-50 text-teal-700 transition-colors';
+        } else {
+          btn.className = 'nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition-colors';
+        }
+      });
+
+      if (PAGE_INFO[pageKey]) {
+        document.getElementById('pageTitle').textContent = PAGE_INFO[pageKey].title;
+        document.getElementById('pageSubtitle').textContent = PAGE_INFO[pageKey].sub;
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg, type = 'success') {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = msg;
+      banner.className = type === 'success'
+        ? 'mx-6 mt-4 p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-800 flex items-center justify-between text-xs font-medium shadow-sm'
+        : 'mx-6 mt-4 p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 flex items-center justify-between text-xs font-medium shadow-sm';
+      banner.classList.remove('hidden');
+      setTimeout(hideToast, 6000);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    // ==================== INITIALIZE ON LOAD ====================
+    window.addEventListener('DOMContentLoaded', function () {
+      const saved = loadDatasetFromStorage();
+      if (saved) {
+        rawDataset = saved.rows;
+        refreshAllUI(saved.label, false);
+        if (saved.updatedAt) {
+          document.getElementById('storageSyncIndicator').textContent = `Tersimpan (${saved.updatedAt})`;
+        }
+      } else {
+        rawDataset = generateRepresentativeDataset();
+        refreshAllUI('Dataset Simulasi UCI Maternal Health Risk (122 baris)', true);
+      }
+    });
+  </script>
+</body>
+</html>
